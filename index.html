@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go Gift — কাস্টমাইজড ফটো ফ্রেম</title>
+<meta name="description" content="ছবি, নাম আর তারিখ দিয়ে কাস্টমাইজড ফটো ফ্রেম। সারা বাংলাদেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি।">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--r:#d62a00;--g:linear-gradient(135deg,#ff5a0a,#e52a00 60%,#c01600);--tint:linear-gradient(160deg,#fff3ea,#ffe9e0);--ink:#1d130f;--mute:#7d6e66;--soft:#f8f4f1;--line:#f0e6e0;--brand:radial-gradient(90% 60% at 0% 45%,#ff5206,transparent 70%),radial-gradient(80% 60% at 100% 100%,#da2300,transparent 70%),radial-gradient(60% 40% at 8% 90%,#ff8a30,transparent 70%),linear-gradient(170deg,#b04100 15%,#c92400 60%,#e63300);--pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font:400 15px/1.65 'Tiro Bangla',serif;color:var(--ink);background:#fffdfc;overflow-x:hidden;padding-bottom:76px}
+img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit}
+.w{max-width:960px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;background:#fffffff2;border-bottom:1px solid var(--line);z-index:20}
+header .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;text-decoration:none}.logo img{width:36px;height:36px;border-radius:50%}
+.btn{display:inline-block;background:var(--r);color:#fff;border-radius:99px;padding:10px 22px;font-weight:600;text-decoration:none}
+.hero{text-align:center;padding-top:28px}.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.2}.hero p{color:var(--mute);margin:6px 0 16px}
+.panels{display:flex;gap:6px;height:340px;margin-top:22px}
+.panel{position:relative;flex:1;min-width:0;border-radius:14px;overflow:hidden;background:var(--soft);transition:flex .5s}
+.panel img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .4s}
+.panel.on{flex:7}.panel.on img{object-fit:contain;opacity:1;padding:14px 10px 38px}
+.panel span{position:absolute;left:0;right:0;bottom:10px;font-weight:600;white-space:nowrap;opacity:0}.panel.on span{opacity:1}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;padding-top:16px;color:var(--mute);font-size:13.5px}
+section{padding-top:48px}h2{text-align:center;font-size:24px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}.tabs button{flex:none;border:1px solid var(--line);border-radius:99px;padding:6px 15px}.tabs .on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+article{display:flex;flex-direction:column;text-align:center}article[hidden],#more[hidden]{display:none}#more{display:block;margin:22px auto 0;border:1px solid var(--ink);border-radius:99px;padding:9px 24px;font-weight:600}
+.pic{background:var(--soft);border-radius:14px;aspect-ratio:1;padding:10px;display:flex;align-items:center;justify-content:center}.pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+article h3{font-size:15px;font-weight:600;margin-top:8px;line-height:1.35}article small{color:var(--mute);margin-bottom:8px}
+.add{margin-top:auto;border:1px solid var(--ink);border-radius:99px;padding:6px;font-weight:600;font-size:14px}.add.in{background:var(--r);border-color:var(--r);color:#fff}
+.prices{max-width:480px;margin:auto;list-style:none}.prices li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 2px}.prices b{color:var(--r)}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none;counter-reset:s}@media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{background:var(--soft);border-radius:14px;padding:14px;counter-increment:s}.steps li:before{content:counter(s,bengali);display:block;font-size:24px;font-weight:700;color:var(--r)}
+.review{max-width:420px;margin:auto;background:var(--soft);border-radius:16px;padding:14px}.review img{border-radius:10px;width:100%}.review p{background:#fff;border-radius:12px 12px 12px 3px;padding:7px 12px;margin-top:8px;width:fit-content}
+.order{max-width:520px;margin:auto}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.item img{width:56px;height:56px;object-fit:contain;background:var(--soft);border-radius:8px}
+.item select{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff;font-size:13px}
+.qty{display:flex;align-items:center;gap:2px}.qty button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%}.qty b{min-width:22px;text-align:center}
+.empty{text-align:center;background:var(--soft);border-radius:12px;padding:18px}
+form{display:grid;gap:10px;margin-top:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:3px;font-weight:600;font-size:14px;min-width:0}
+input,textarea,form select{width:100%;border:1px solid #ddd5d1;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;font-weight:400}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding-top:6px}.total b{color:var(--r)}
+form .btn{border:0;font-size:17px;padding:13px;text-align:center}.btn:disabled{opacity:.4}
+#done{display:none;background:var(--soft);border-radius:12px;padding:14px;text-align:center}#done textarea{height:160px;margin:8px 0;font-size:13px}
+details{max-width:640px;margin:auto;border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer}details p{color:var(--mute)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 16px;text-align:center;color:var(--mute);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:20}
+dialog{margin:auto;border:0;border-radius:16px;padding:14px;width:min(94vw,520px);text-align:center}dialog::backdrop{background:#000c}dialog img{max-height:66vh;width:100%;object-fit:contain;margin-bottom:10px}dialog div{display:flex;gap:10px;justify-content:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+h1,h2,h3,.logo,.btn,.cap b,.total,.prices b,.steps li:before,.mock b{font-family:'Tiro Bangla',serif}
+h1{font-weight:800}h2{font-weight:700;font-size:26px}
+h2:after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--g);margin:4px auto 0}
+h1 em,.prices b,.total b,.steps li:before{font-style:normal;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{background:#fffdfcdd;backdrop-filter:blur(12px)}
+.btn{background:var(--g);box-shadow:0 8px 20px -8px #e52a00a6;border:0;transition:transform .15s,box-shadow .15s;cursor:pointer}.btn:active{transform:scale(.96)}.btn:disabled{box-shadow:none}
+.btn.ghost{background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box;border:1.5px solid transparent;color:var(--ink);box-shadow:none}
+.hero{position:relative;padding-top:24px}.hero:before{content:"";position:absolute;z-index:-1;top:0;bottom:30px;left:50%;width:100vw;transform:translateX(-50%);background:var(--tint)}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:13px;font-weight:600;color:var(--r);margin-bottom:8px}
+.cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.flow{position:relative;overflow:hidden;height:346px;margin-inline:-16px;margin-top:20px;perspective:1000px;touch-action:pan-y;cursor:grab;user-select:none}
+.slide{position:absolute;left:50%;top:0;width:min(62vw,260px);height:310px;margin-left:calc(min(62vw,260px)/-2);background:#fff;border-radius:22px;padding:14px;box-shadow:0 18px 36px -18px #7a1c0055;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.slide img{width:100%;height:100%;object-fit:contain;pointer-events:none}.flow.drag .slide{transition:none}
+.cap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}.cap b{font-size:19px}.cap .btn{padding:7px 20px;font-size:14px}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.ctrl>button{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:22px;line-height:1}
+#dots{display:flex;gap:6px}#dots button{width:8px;height:8px;border-radius:8px;background:#e9d5cb;overflow:hidden;transition:width .3s}#dots .on{width:30px}
+#dots .on:after{content:"";display:block;height:100%;background:var(--g);animation:fill 3.8s linear forwards}@keyframes fill{from{width:0}to{width:100%}}
+.facts{padding-top:18px}
+.tabs button{background:#fff;font-weight:500}.tabs .on{background:var(--g);border-color:transparent}
+article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 8px 10px;box-shadow:0 10px 24px -18px #7a1c0040}
+.pic{background:var(--tint);transition:transform .2s}.pic:active{transform:scale(.97)}.pic img{mix-blend-mode:normal;filter:drop-shadow(0 6px 8px #0002)}
+.add,#more{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box}.add.in,#vclose.add{color:var(--ink)}.add.in{background:var(--g);color:#fff}
+.prices{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 18px}.prices li:last-child{border:0}.prices b{font-size:19px}
+.steps li,.review,.empty,#done{background:var(--tint)}
+.try{display:grid;gap:16px;max-width:640px;margin:auto}@media(min-width:640px){.try{grid-template-columns:1fr 1fr;align-items:center}}
+.stage{background:var(--tint);border-radius:22px;padding:24px;display:flex;justify-content:center}
+.mock{width:210px;border:12px solid #17141a;background:#fff;box-shadow:0 18px 30px -12px #0006;transition:border-color .3s}.mock.white{border-color:#fff;outline:1px solid #ddd}
+.paper{padding:12px;text-align:center;aspect-ratio:3/4;display:flex;flex-direction:column;gap:6px}
+.shot{flex:1;min-height:0;border-radius:8px;background:var(--tint) center/cover;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.mock b{font-size:18px;line-height:1.3;overflow-wrap:anywhere}.mock small{color:var(--mute)}
+.tools{display:grid;gap:10px}.tools .btn{text-align:center}.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:99px;padding:4px}.seg button{border-radius:99px;padding:6px;font-weight:600}.seg .on{background:var(--g);color:#fff}
+.bar{background:#fffffff2;backdrop-filter:blur(12px);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px -18px #7a1c0055}
+footer{background:var(--tint)}
+@supports (animation-timeline:view()){section h2,.steps li,.stage{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+
+h1,h2{letter-spacing:-.01em}h2{font-size:clamp(30px,8vw,42px);font-weight:800;line-height:1.2;margin-bottom:20px}h2:after{display:none}
+.logo{font-family:Poppins,sans-serif;font-size:18px}.logo img{border-radius:11px}
+header{position:fixed;top:8px;left:10px;right:10px;max-width:940px;margin:auto;border:1px solid #fff8;border-radius:99px;background:#ffffffd9;backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 30px -14px #3a0c0066}header .w{height:52px;padding:0 8px}header .btn{padding:6px 16px;font-size:14px}
+.top{position:relative;overflow:hidden;isolation:isolate;background:var(--brand);color:#fff;text-align:center;padding:90px 16px 30px;border-radius:0 0 40px 40px}
+.blob{position:absolute;z-index:-1;width:300px;height:300px;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 11s ease-in-out infinite alternate}.b1{background:#ff8a2a;left:-120px;top:180px}.b2{background:#ff2d00;right:-110px;top:20px;animation-delay:-5s}
+@keyframes drift{to{transform:translate(70px,60px) scale(1.25)}}
+.mark{margin:0 auto 12px;border-radius:24px;box-shadow:0 14px 30px -10px #0007,0 0 0 1px #fff4;animation:pop .8s var(--pop) both}
+.top h1{font-size:clamp(40px,12vw,84px);line-height:1.12;animation:rise .8s .1s var(--pop) both}
+.rot{font-size:18px;margin:8px 0 20px}.word{display:inline-block;background:#fff;color:var(--r);border-radius:99px;padding:0 14px;font-weight:700;min-width:7.5em}.word b{display:inline-block}.word b.in{animation:pop .5s var(--pop)}
+.btn.white{background:#fff;color:var(--r);box-shadow:0 10px 24px -10px #0008}.btn.glass{background:#ffffff26;border:1px solid #fff7;backdrop-filter:blur(10px);box-shadow:none}
+.floats{position:relative;height:290px;max-width:520px;margin:30px auto 10px}
+.f{position:absolute;left:50%;top:0;width:176px;height:240px;margin-left:-88px;transform:translate(calc(var(--x) + var(--mx,0px)*var(--d)),calc(var(--y) + var(--my,0px)*var(--d))) rotate(var(--a));transition:transform .3s ease-out}
+.f img{width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 30px 40px -18px #000a;animation:bob 5s ease-in-out infinite,appear .9s var(--pop) both}
+.f1{--x:-94px;--y:46px;--a:-10deg;--d:.5}.f2{--x:0px;--y:4px;--a:0deg;--d:1;z-index:2;width:190px;margin-left:-95px;height:264px}.f3{--x:94px;--y:46px;--a:10deg;--d:.7}
+.f2 img{animation-delay:-1.5s,.1s}.f3 img{animation-delay:-3s,.2s}
+@keyframes bob{50%{translate:0 -10px}}@keyframes appear{from{opacity:0;scale:.6}}@keyframes pop{from{opacity:0;transform:scale(.5)}}@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+.floats i{position:absolute;font-style:normal;font-size:24px;color:#fff;opacity:.85;animation:bob 3.5s ease-in-out infinite}
+.from{opacity:.9;font-size:13.5px}
+.marquee{overflow:hidden;margin:22px calc(50% - 50vw) 0}.marquee div{display:flex;width:max-content;animation:slide 34s linear infinite}.marquee img{height:100px;width:100px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px;margin-right:10px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px}@media(min-width:700px){.bento{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;overflow:hidden;text-align:left;border-radius:26px;background:var(--tint);padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .45s var(--pop)}
+.tile b{font:700 20px/1.3 'Tiro Bangla',serif;position:relative;z-index:1}.tile span{font-size:13px;opacity:.8}
+.tile img{position:absolute;right:-10px;bottom:-22px;width:78%;height:118px;object-fit:contain;transform:rotate(-7deg);filter:drop-shadow(0 12px 12px #0004);transition:transform .45s var(--pop)}
+.tile.big{grid-row:span 2}.tile.big img{width:104%;height:250px;right:-24px;bottom:-30px}.tile.hot{background:var(--brand);color:#fff}.tile.dark{background:#1d130f;color:#fff}
+.tile:active{transform:scale(.95)}.tile:hover img{transform:rotate(0) scale(1.08)}
+.show{margin:48px calc(50% - 50vw) 0;padding:36px 16px 30px;background:#170d09;color:#fff;border-radius:40px;overflow:hidden;background-image:radial-gradient(70% 45% at 50% 40%,#e33a0066,transparent)}
+.show .flow{margin:0 auto;max-width:960px}.show .slide{color:var(--ink)}.show .ctrl>button{background:#ffffff1c;border-color:#fff3}.show #dots button{background:#fff4}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.facts div{background:var(--tint);border-radius:22px;padding:14px 6px;text-align:center;font-size:12.5px}.facts b{display:block;font:800 27px/1.3 'Tiro Bangla',serif;color:var(--r)}
+section{padding-top:60px;scroll-margin-top:20px}
+article{border:0;border-radius:24px;box-shadow:0 14px 34px -22px #7a1c0070;transition:transform .45s var(--pop)}article:active{transform:scale(.97)}.pic{border-radius:18px;background:var(--soft)}article:not([hidden]){animation:rise .5s var(--pop) both}
+.add,#more{border:0;background:var(--tint);color:var(--r)}.add.in{background:var(--g);color:#fff;animation:bump .45s var(--pop)}#vclose.add{background:var(--tint);color:var(--r)}
+@keyframes bump{40%{transform:scale(1.12)}}
+.tabs{position:sticky;top:66px;z-index:10;background:#fffdfce8;backdrop-filter:blur(12px);margin:0 -16px;padding:8px 16px}.tabs button{border-color:var(--line)}
+.steps li,.review{border-radius:24px}.steps li:before{font-size:40px}
+input,textarea,form select{border-radius:14px;border-color:var(--line);background:var(--soft)}input:focus,textarea:focus,select:focus{outline:2px solid #ff5a0a;background:#fff}
+.bar{left:12px;right:12px;bottom:10px;max-width:520px;margin:auto;border:0;border-radius:99px;background:#1d130fee;color:#fff;padding:8px 8px 8px 22px;transition:transform .5s var(--pop)}.bar.off{transform:translateY(160%)}
+.toast{position:fixed;z-index:30;left:50%;top:70px;transform:translate(-50%,-20px) scale(.7);opacity:0;visibility:hidden;background:#1d130f;color:#fff;border-radius:99px;padding:8px 20px;white-space:nowrap;transition:.4s var(--pop)}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.heart{position:fixed;z-index:40;pointer-events:none;color:#ff3b14;font-size:20px;animation:burst .8s ease-out forwards}@keyframes burst{to{transform:translate(var(--bx),var(--by)) scale(1.6);opacity:0}}
+.rv{opacity:0;transform:translateY(36px) scale(.96)}.rvd{transition:opacity .6s,transform .7s var(--pop)}
+dialog{border-radius:28px}dialog[open]{animation:pop .4s var(--pop)}
+footer{background:var(--brand);color:#fff;border-radius:40px 40px 0 0;padding-bottom:96px;margin-bottom:-76px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.wlogo{width:min(68vw,320px);height:auto;margin:0 auto 14px;animation:pop .8s var(--pop) both}
+.top{padding-top:84px}.top h1{font-family:'Tiro Bangla',serif;font-weight:700;-webkit-text-stroke:.7px currentColor;white-space:nowrap;font-size:min(13vw,76px);line-height:1.5}
+header{transition:transform .45s var(--pop),opacity .3s,visibility .3s}header.off{transform:translateY(-140%);opacity:0;visibility:hidden}
+#sheet{width:100%;max-width:640px;max-height:88dvh;margin:auto auto 0;padding:0;border-radius:30px 30px 0 0;text-align:left;overflow:auto}
+#sheet[open]{animation:sheetUp .45s var(--pop)}@keyframes sheetUp{from{transform:translateY(100%)}}
+#sheet div{display:block}#sheet .sh-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fffffff2;padding:14px 18px;z-index:2}.sh-head h3{font-size:22px}
+#sheet .x{width:36px;height:36px;border-radius:50%;background:var(--soft)}
+#sheet .sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 12px 14px}#sheet article{text-align:center}#sheet img{margin:0;max-height:none;height:100%}
+#sheet .sh-foot{position:sticky;bottom:0;background:#fffffff2;padding:10px 16px;z-index:2}.sh-foot .btn{width:100%}
+.revs h2{font-family:'Tiro Bangla',serif;font-weight:400;font-size:34px;color:var(--r)}.rsub{text-align:center;font-size:13px;opacity:.65;margin-top:-6px}
+.rslide{display:flex;align-items:stretch;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:24px 10% 38px}
+.rcard{flex:0 0 100%;max-width:350px;min-width:0;scroll-snap-align:center;background:#fff;border:1px solid #f4e3da;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 22px 34px -22px #7a1c0080;transition:transform .45s var(--pop),opacity .3s;animation:hover 4.5s ease-in-out infinite}
+@keyframes hover{0%,100%{translate:0 0}50%{translate:0 -9px}}.rcard:nth-child(2n){animation-delay:-2.2s}.rcard:not(.on){transform:scale(.93);opacity:.5}
+.rcard .rh{display:flex;align-items:center;gap:10px;line-height:1.35}.rcard .rh div{flex:1;min-width:0;display:flex;flex-direction:column}.rcard .rh b{font:700 15px 'Tiro Bangla',serif}.rcard .rh small{font-size:12px;opacity:.6}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 20px/1 'Tiro Bangla',serif}
+.ver{flex:none;display:flex;align-items:center;gap:4px;background:#e7f7ec;color:#14783a;border-radius:99px;padding:3px 9px 3px 5px;font:700 12px 'Tiro Bangla',serif}.ver svg{width:15px;height:15px;fill:#1fa855;stroke:none}.ver path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rcard blockquote{margin:0;font:400 23px/1.5 'Tiro Bangla',serif;-webkit-text-stroke:.35px currentColor;flex:1;display:flex;align-items:center}
+.chat{background:#efe7de;border-radius:16px;padding:10px}.chat small{display:block;font:600 11px 'Tiro Bangla',serif;opacity:.55;margin-bottom:5px}.chat p{display:inline-block;margin:0;background:#fff;border-radius:4px 14px 14px 14px;padding:7px 11px;font-size:14px;box-shadow:0 1px 1px #0002}
+.rcard figcaption{font:600 12.5px 'Tiro Bangla',serif;color:var(--r);border-top:1px dashed #eed8cc;padding-top:10px}
+.rcard.fb{background:var(--brand);color:#fff;border:0;text-align:center;justify-content:center}.rcard.fb header{text-align:left}.fb .av{background:#1877f2}.fb strong{font:800 68px/1.1 'Tiro Bangla',serif}.rcard.fb blockquote{flex:none;justify-content:center}.rcard.fb figcaption{color:#fff;border-color:#fff5}.fb a{color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){.rcard{animation:none}}
+.rdots{display:flex;justify-content:center;gap:6px}.rdots button{width:8px;height:8px;border-radius:8px;background:#e9d5cb;transition:width .35s var(--pop)}.rdots .on{width:26px;background:var(--g)}
+
+/* Tiro Bangla type system */
+*,*:before,*:after{font-family:'Tiro Bangla',serif!important;font-synthesis:none;letter-spacing:0}
+body{font-size:16.5px;line-height:1.7}
+h1,h2,.tile b,.facts b,.prices b,.fb strong,#total,.rcard .rh b{font-weight:400!important;-webkit-text-stroke:.55px currentColor}
+button,.btn,summary,label,.tabs button,.grid article b,.grid article h3{font-weight:400!important;-webkit-text-stroke:.3px currentColor}
+section{margin-top:44px}
+section>h2{font-size:34px!important;line-height:1.45;text-align:center;color:var(--ink);margin-bottom:20px}
+section>h2:after{content:"❤";display:block;font-size:13px;line-height:1;margin-top:8px;color:var(--r);-webkit-text-stroke:0;background:linear-gradient(90deg,transparent,#f0b9a4 30%,transparent 42%,transparent 58%,#f0b9a4 70%,transparent)}
+.tile b{font-size:21px;line-height:1.4}.tile span{font-size:14px}
+.facts b{font-size:26px}.facts div{line-height:1.5}
+.rsub{margin-top:-8px;line-height:1.6;padding:0 12px}
+.rcard blockquote{-webkit-text-stroke:.2px currentColor}.rcard header small,.rcard .rh small{font-size:13px}
+.prices li{padding-block:14px}
+
+footer.af{margin:56px calc(50% - 50vw) -76px;padding:46px max(20px,calc(50vw - 240px)) 30px;background:var(--brand);color:#fff;border:0;border-radius:44px 44px 0 0;text-align:center;position:relative;overflow:hidden}
+.af .flogo{width:min(190px,52vw);height:auto;margin:0 auto;display:block}
+.af h3{margin:30px 0 22px;font-size:30px;line-height:1.5;font-weight:400;-webkit-text-stroke:.6px currentColor}
+.af svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.af a{text-decoration:none}
+.wabtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#c92a00;border-radius:99px;padding:15px 28px;font-size:18px;-webkit-text-stroke:.3px currentColor;box-shadow:0 18px 30px -16px #000a;transition:transform .35s var(--pop)}
+.wabtn:active{transform:scale(.95)}.af .num{margin:12px 0 0;font-size:15px;opacity:.85}
+.socs{display:flex;justify-content:center;gap:clamp(12px,5vw,28px);margin:30px 0 28px}
+.socs a{color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;min-width:60px}
+.socs i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#ffffff24;border:1px solid #ffffff45;backdrop-filter:blur(10px);transition:transform .35s var(--pop),background .2s,color .2s}
+.socs a:hover i,.socs a:active i{background:#fff;color:#c92a00;transform:translateY(-5px)}
+.af .perkline{margin:0;padding:16px 0;border-block:1px solid #ffffff38;font-size:14px}.perkline b{margin:0 6px;opacity:.6}
+.af .legal{margin:16px 0 0;font-size:12.5px;color:#ffffffb8}
+
+.f img{animation:appear .9s var(--pop) both!important}#floats *:not(img){animation:none!important}
+
+.top{min-height:0!important;height:auto!important;padding-bottom:24px!important}.top .from{display:block;margin-top:18px}
+
+.top{padding-top:80px!important}.top :has(>#word){margin-top:18px!important}
+.marquee{margin-top:14px!important;margin-bottom:0!important}
+.marquee+section{margin-top:18px!important;padding-top:0!important}
+.marquee+section>h2{margin-top:0!important;padding-top:0!important;margin-bottom:16px!important}
+
+/* Apple-style motion */
+.ax{opacity:0}.grid article.ax:not(.go){animation:none}.ax.go,.grid article.ax.go{animation:axrise .85s cubic-bezier(.22,1,.36,1) both}
+@keyframes axrise{from{opacity:0;translate:0 34px;scale:.95;filter:blur(8px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+.hin{animation:hin 1s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes hin{from{opacity:0;translate:0 22px;scale:.9;filter:blur(10px)}}
+.top{transform-origin:50% 0}
+header{transition:scale .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}header.slim{scale:.94;box-shadow:0 14px 30px -14px #0006}
+button,.btn,.wabtn{transition:scale .3s cubic-bezier(.34,1.56,.64,1),transform .35s,background .25s,color .25s}
+button:active,.btn:active,.wabtn:active{scale:.93}
+dialog[open]{animation:pop .5s cubic-bezier(.22,1,.36,1)}#sheet[open]{animation:up .55s cubic-bezier(.22,1,.36,1)}
+dialog::backdrop{animation:fade .4s}
+@keyframes pop{from{opacity:0;scale:.86;filter:blur(8px)}}@keyframes up{from{translate:0 100%}}@keyframes fade{from{opacity:0}}
+details[open]>*:not(summary){animation:drop .45s cubic-bezier(.22,1,.36,1)}@keyframes drop{from{opacity:0;translate:0 -8px}}
+.wabtn{animation:ring 2.8s ease-out infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #ffffff80}60%,100%{box-shadow:0 0 0 16px #fff0}}
+@media(prefers-reduced-motion:reduce){.ax{opacity:1}.hin,.wabtn,dialog[open],#sheet[open]{animation:none}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#"><img src="img/brand.webp" alt="" width="34" height="34">GO Gift</a><a class="btn" href="#order">অর্ডার করুন</a></div></header>
+<div class="top"><span class="blob b1"></span><span class="blob b2"></span>
+<img class="wlogo" src="img/logo-white.webp" alt="GO Gift - আপনার অনুভূতি ছুঁয়ে যাক প্রিয়জনকে" width="866" height="292">
+
+<p class="rot">উপহার দিন <span class="word"><b id="word">জন্মদিনে</b></span></p>
+<div class="cta"><a class="btn white" href="#designs">ডিজাইন দেখুন</a><a class="btn glass" href="#order">অর্ডার করুন</a></div>
+
+<small class="from">৳৩৫০ থেকে শুরু · সারা বাংলাদেশে ডেলিভারি</small></div>
+<main class="w">
+<div class="marquee" aria-hidden="true"><div><img src="img/b02.webp" alt=""><img src="img/l12.webp" alt=""><img src="img/tn.webp" alt=""><img src="img/k3.webp" alt=""><img src="img/b06.webp" alt=""><img src="img/lw.webp" alt=""><img src="img/t01.webp" alt=""><img src="img/b03.webp" alt=""><img src="img/fr.webp" alt=""><img src="img/l16.webp" alt=""><img src="img/b02.webp" alt=""><img src="img/l12.webp" alt=""><img src="img/tn.webp" alt=""><img src="img/k3.webp" alt=""><img src="img/b06.webp" alt=""><img src="img/lw.webp" alt=""><img src="img/t01.webp" alt=""><img src="img/b03.webp" alt=""><img src="img/fr.webp" alt=""><img src="img/l16.webp" alt=""></div></div>
+<section><h2>কার জন্য উপহার?</h2><div class="bento">
+<button class="tile big" data-go="lv"><b>ভালোবাসার মানুষ</b><span>অ্যানিভার্সারি ও লাভ স্টোরি</span><img src="img/l01.webp" alt="" loading="lazy"></button>
+<button class="tile hot" data-go="bd"><b>জন্মদিন</b><img src="img/b07.webp" alt="" loading="lazy"></button>
+<button class="tile" data-go="tc"><b>প্রিয় শিক্ষক</b><img src="img/t03.webp" alt="" loading="lazy"></button>
+<button class="tile" data-go="bb"><b>সোনামণি</b><img src="img/k4.webp" alt="" loading="lazy"></button>
+<button class="tile dark" data-go="fr"><b>বন্ধু</b><img src="img/g04.webp" alt="" loading="lazy"></button></div></section>
+<div class="facts"><div><b>৩–৫</b>দিনে ডেলিভারি</div><div><b>COD</b>হাতে পেয়ে টাকা</div><div><b>আগে</b>ডিজাইন দেখুন</div></div>
+<section id="designs"><h2>আমাদের ফ্রেম</h2><div class="tabs" id="tabs"><button class="on" data-f="all">সব</button><button data-f="bd">জন্মদিন</button><button data-f="lv">অ্যানিভার্সারি ও ভালোবাসা</button><button data-f="tc">টিচার</button><button data-f="bb">নবজাতক</button><button data-f="fr">বন্ধুত্ব ও সার্চ স্টাইল</button><button data-f="mn">মিনি ও পোলারয়েড</button></div><div class="grid"><article data-c="bd"><button class="pic" data-view="b07" aria-label="হার্ট কোলাজ, কালো বড় করে দেখুন"><img src="img/b07.webp" alt="হার্ট কোলাজ, কালো" width="760" height="573" loading="lazy"></button><h3>হার্ট কোলাজ, কালো</h3><small>Design 07</small><button class="add" data-add="b07">যোগ করুন</button></article><article data-c="bd"><button class="pic" data-view="b02" aria-label="হার্ট ফটো কোলাজ বড় করে দেখুন"><img src="img/b02.webp" alt="হার্ট ফটো কোলাজ" width="760" height="573" loading="lazy"></button><h3>হার্ট ফটো কোলাজ</h3><small>Design 02</small><button class="add" data-add="b02">যোগ করুন</button></article><article data-c="lv"><button class="pic" data-view="l01" aria-label="Our Love Story বড় করে দেখুন"><img src="img/l01.webp" alt="Our Love Story" width="545" height="722" loading="lazy"></button><h3>Our Love Story</h3><small>Design 01</small><button class="add" data-add="l01">যোগ করুন</button></article><article data-c="lv"><button class="pic" data-view="l12" aria-label="Still Together বড় করে দেখুন"><img src="img/l12.webp" alt="Still Together" width="760" height="573" loading="lazy"></button><h3>Still Together</h3><small>Design 12</small><button class="add" data-add="l12">যোগ করুন</button></article><article data-c="tc"><button class="pic" data-view="tn" aria-label="প্রাইভেট টিচার অ্যাওয়ার্ড বড় করে দেখুন"><img src="img/tn.webp" alt="প্রাইভেট টিচার অ্যাওয়ার্ড" width="760" height="580" loading="lazy"></button><h3>প্রাইভেট টিচার অ্যাওয়ার্ড</h3><small>Design T-A</small><button class="add" data-add="tn">যোগ করুন</button></article><article data-c="tc"><button class="pic" data-view="t03" aria-label="টিচার অব দ্য ইয়ার বড় করে দেখুন"><img src="img/t03.webp" alt="টিচার অব দ্য ইয়ার" width="760" height="571" loading="lazy"></button><h3>টিচার অব দ্য ইয়ার</h3><small>Design T-03</small><button class="add" data-add="t03">যোগ করুন</button></article><article data-c="bb"><button class="pic" data-view="k4" aria-label="ব্লু বেবি ডিটেইলস বড় করে দেখুন"><img src="img/k4.webp" alt="ব্লু বেবি ডিটেইলস" width="572" height="760" loading="lazy"></button><h3>ব্লু বেবি ডিটেইলস</h3><small>Design N1</small><button class="add" data-add="k4">যোগ করুন</button></article><article data-c="fr"><button class="pic" data-view="g04" aria-label="সার্চ স্টাইল ফ্রেম বড় করে দেখুন"><img src="img/g04.webp" alt="সার্চ স্টাইল ফ্রেম" width="544" height="760" loading="lazy"></button><h3>সার্চ স্টাইল ফ্রেম</h3><small>Design 04</small><button class="add" data-add="g04">যোগ করুন</button></article><article data-c="bd"><button class="pic" data-view="b06" aria-label="হার্ট কোলাজ, সাদা বড় করে দেখুন"><img src="img/b06.webp" alt="হার্ট কোলাজ, সাদা" width="760" height="547" loading="lazy"></button><h3>হার্ট কোলাজ, সাদা</h3><small>Design 06W</small><button class="add" data-add="b06">যোগ করুন</button></article><article data-c="bd"><button class="pic" data-view="b03" aria-label="ক্যালেন্ডার কোলাজ বড় করে দেখুন"><img src="img/b03.webp" alt="ক্যালেন্ডার কোলাজ" width="545" height="722" loading="lazy"></button><h3>ক্যালেন্ডার কোলাজ</h3><small>Design 03</small><button class="add" data-add="b03">যোগ করুন</button></article><article data-c="bd"><button class="pic" data-view="b10" aria-label="মেমোরি কোলাজ বড় করে দেখুন"><img src="img/b10.webp" alt="মেমোরি কোলাজ" width="545" height="722" loading="lazy"></button><h3>মেমোরি কোলাজ</h3><small>Design 10</small><button class="add" data-add="b10">যোগ করুন</button></article><article data-c="bd"><button class="pic" data-view="b20" aria-label="হার্ট কোলাজ ক্লাসিক বড় করে দেখুন"><img src="img/b20.webp" alt="হার্ট কোলাজ ক্লাসিক" width="760" height="573" loading="lazy"></button><h3>হার্ট কোলাজ ক্লাসিক</h3><small>Design 20</small><button class="add" data-add="b20">যোগ করুন</button></article><article data-c="bd"><button class="pic" data-view="bf3" aria-label="ব্ল্যাক ক্যালেন্ডার বড় করে দেখুন"><img src="img/bf3.webp" alt="ব্ল্যাক ক্যালেন্ডার" width="574" height="760" loading="lazy"></button><h3>ব্ল্যাক ক্যালেন্ডার</h3><small>Design F3</small><button class="add" data-add="bf3">যোগ করুন</button></article><article data-c="lv"><button class="pic" data-view="l16" aria-label="ভ্যালেন্টাইন হার্ট বড় করে দেখুন"><img src="img/l16.webp" alt="ভ্যালেন্টাইন হার্ট" width="545" height="722" loading="lazy"></button><h3>ভ্যালেন্টাইন হার্ট</h3><small>Design 16</small><button class="add" data-add="l16">যোগ করুন</button></article><article data-c="lv"><button class="pic" data-view="lw" aria-label="ওয়েডিং মেমোরি বড় করে দেখুন"><img src="img/lw.webp" alt="ওয়েডিং মেমোরি" width="574" height="760" loading="lazy"></button><h3>ওয়েডিং মেমোরি</h3><small>Design W1</small><button class="add" data-add="lw">যোগ করুন</button></article><article data-c="tc"><button class="pic" data-view="t01" aria-label="ছবিসহ সম্মাননা বড় করে দেখুন"><img src="img/t01.webp" alt="ছবিসহ সম্মাননা" width="760" height="572" loading="lazy"></button><h3>ছবিসহ সম্মাননা</h3><small>Design T-01</small><button class="add" data-add="t01">যোগ করুন</button></article><article data-c="tc"><button class="pic" data-view="tm" aria-label="ম্যাথ টিচার অ্যাওয়ার্ড বড় করে দেখুন"><img src="img/tm.webp" alt="ম্যাথ টিচার অ্যাওয়ার্ড" width="760" height="366" loading="lazy"></button><h3>ম্যাথ টিচার অ্যাওয়ার্ড</h3><small>Design T-M</small><button class="add" data-add="tm">যোগ করুন</button></article><article data-c="tc"><button class="pic" data-view="ta" aria-label="সিম্পল সার্টিফিকেট বড় করে দেখুন"><img src="img/ta.webp" alt="সিম্পল সার্টিফিকেট" width="760" height="571" loading="lazy"></button><h3>সিম্পল সার্টিফিকেট</h3><small>Design T-S</small><button class="add" data-add="ta">যোগ করুন</button></article><article data-c="bb"><button class="pic" data-view="k3" aria-label="ক্লাউড থিম বড় করে দেখুন"><img src="img/k3.webp" alt="ক্লাউড থিম" width="574" height="760" loading="lazy"></button><h3>ক্লাউড থিম</h3><small>Design N2</small><button class="add" data-add="k3">যোগ করুন</button></article><article data-c="bb"><button class="pic" data-view="k1" aria-label="হার্ট থিম বড় করে দেখুন"><img src="img/k1.webp" alt="হার্ট থিম" width="574" height="760" loading="lazy"></button><h3>হার্ট থিম</h3><small>Design N3</small><button class="add" data-add="k1">যোগ করুন</button></article><article data-c="bb"><button class="pic" data-view="k2" aria-label="It's a Boy বড় করে দেখুন"><img src="img/k2.webp" alt="It's a Boy" width="574" height="760" loading="lazy"></button><h3>It's a Boy</h3><small>Design N4</small><button class="add" data-add="k2">যোগ করুন</button></article><article data-c="fr"><button class="pic" data-view="fr" aria-label="ফ্রেন্ডশিপ কোলাজ বড় করে দেখুন"><img src="img/fr.webp" alt="ফ্রেন্ডশিপ কোলাজ" width="574" height="760" loading="lazy"></button><h3>ফ্রেন্ডশিপ কোলাজ</h3><small>Design FR1</small><button class="add" data-add="fr">যোগ করুন</button></article><article data-c="mn"><button class="pic" data-view="po" aria-label="পোলারয়েড ৯ পিস বড় করে দেখুন"><img src="img/po.webp" alt="পোলারয়েড ৯ পিস" width="760" height="760" loading="lazy"></button><h3>পোলারয়েড ৯ পিস</h3><small>Design P9</small><button class="add" data-add="po">যোগ করুন</button></article><article data-c="mn"><button class="pic" data-view="m1" aria-label="মিনি টেবিল ফ্রেম বড় করে দেখুন"><img src="img/m1.webp" alt="মিনি টেবিল ফ্রেম" width="651" height="760" loading="lazy"></button><h3>মিনি টেবিল ফ্রেম</h3><small>Design M1</small><button class="add" data-add="m1">যোগ করুন</button></article></div><button id="more">সব ডিজাইন দেখুন</button></section>
+<section><h2>সাইজ ও দাম</h2><ul class="prices"><li>6×8 ইঞ্চি<b>৳৩৫০</b></li><li>8×10 ইঞ্চি<b>৳৪৫০</b></li><li>10×14 ইঞ্চি<b>৳৬৩০</b></li><li>10×14 Magic Glass (ভাঙবে না)<b>৳৬৫০</b></li><li>পোলারয়েড ৯ পিস<b>৳১৩০</b></li></ul><p class="note">ফ্রেমের রং: Black ও White · ডেলিভারি চার্জ আলাদা</p></section>
+<section><h2>যেভাবে অর্ডার হবে</h2><ol class="steps"><li>ডিজাইন ও সাইজ বেছে নিন</li><li>WhatsApp-এ ছবি, নাম, তারিখ দিন</li><li>ডিজাইন দেখে কনফার্ম করুন</li><li>হাতে পেয়ে টাকা দিন</li></ol></section>
+<section class="revs"><h2>ক্রেতার ভালোবাসা</h2><p class="rsub">একটি টিচার ফ্রেম অর্ডারের আসল মেসেজ ও আমাদের Facebook রেটিং</p><div class="rslide" id="rslide" tabindex="0"><figure class="rcard"><div class="rh"><span class="av" aria-hidden="true">🎓</span><div><b>টিচার ফ্রেমের ক্রেতা</b><small>WhatsApp মেসেজ</small></div><span class="ver"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>ভেরিফাইড</span></div><blockquote>“হাতে পেয়েছি ভাইয়া, সুন্দর হয়েছে”</blockquote><div class="chat"><small>ক্রেতা যেভাবে লিখেছেন</small><p lang="bn-Latn">Hate peyechi vaiya sondor hoiche 😊</p></div><figcaption>❤ হাতে পাওয়া ফ্রেমের আসল মেসেজ</figcaption></figure><figure class="rcard"><div class="rh"><span class="av" aria-hidden="true">🎓</span><div><b>টিচার ফ্রেমের ক্রেতা</b><small>WhatsApp মেসেজ</small></div><span class="ver"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>ভেরিফাইড</span></div><blockquote>“অনেক সুন্দর হয়েছে ভাইয়া, অনেক ধন্যবাদ”</blockquote><div class="chat"><small>ক্রেতা যেভাবে লিখেছেন</small><p lang="bn-Latn">Onek sondor hoiche vaiya onek tnX</p></div><figcaption>❤ হাতে পাওয়া ফ্রেমের আসল মেসেজ</figcaption></figure><figure class="rcard"><div class="rh"><span class="av" aria-hidden="true">🎓</span><div><b>টিচার ফ্রেমের ক্রেতা</b><small>WhatsApp মেসেজ</small></div><span class="ver"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>ভেরিফাইড</span></div><blockquote>“মনের মতো হয়েছে, মাশাআল্লাহ”</blockquote><div class="chat"><small>ক্রেতা যেভাবে লিখেছেন</small><p lang="bn-Latn">Moner moto hoiche mashaallah 😊</p></div><figcaption>❤ হাতে পাওয়া ফ্রেমের আসল মেসেজ</figcaption></figure><figure class="rcard fb"><div class="rh"><span class="av" aria-hidden="true">f</span><div><b>Go Gift</b><small>Facebook পেজ</small></div></div><strong>১০০%</strong><blockquote>রিকমেন্ড করেছেন</blockquote><figcaption>৫টি রিভিউ থেকে</figcaption><a href="https://facebook.com/gogiftbd" target="_blank" rel="noopener">Facebook-এ দেখুন →</a></figure></div><div class="rdots" id="rdots"></div></section>
+<section id="order"><h2>অর্ডার করুন</h2><div class="order"><div id="cart"></div>
+<form id="form"><label>ফ্রেমের রং<select name="color"><option>Black</option><option>White</option></select></label>
+<label>ফ্রেমে যে নাম / তারিখ / লেখা থাকবে<textarea name="text" rows="2"></textarea></label>
+<label>নাম<input name="name" autocomplete="name" required></label>
+<label>মোবাইল নম্বর<input name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" title="১১ ডিজিটের মোবাইল নম্বর" required></label>
+<label>সম্পূর্ণ ঠিকানা<textarea name="address" rows="2" required></textarea></label>
+<div class="two"><label>থানা<input name="thana" required></label><label>জেলা<input name="district" required></label></div>
+<div class="total">ফ্রেমের মোট দাম<b id="total"></b></div><div class="note" style="margin:0">ডেলিভারি চার্জ কনফার্মের সময় জানানো হবে</div>
+<button class="btn" id="send">WhatsApp-এ অর্ডার পাঠান</button>
+<div id="done">WhatsApp খুলে মেসেজটি Send করুন, সাথে ছবিগুলো দিন।<textarea id="msg" readonly></textarea><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp খুলুন</a><p class="note">না খুললে লেখাটি কপি করে 01400-311106 নম্বরে পাঠান।</p></div></form></div></section>
+<section><h2>সাধারণ প্রশ্ন</h2><details><summary>ছবি কীভাবে দেব?</summary><p>অর্ডার মেসেজ পাঠানোর পর একই WhatsApp চ্যাটে ছবিগুলো দিন।</p></details><details><summary>আগে ডিজাইন দেখা যাবে?</summary><p>জি, ডিজাইন বানিয়ে দেখানো হয়। পছন্দ হলে অর্ডার কনফার্ম।</p></details><details><summary>কত দিনে পাব?</summary><p>সারা বাংলাদেশে ৩–৫ দিনে হোম ডেলিভারি।</p></details><details><summary>নিজের পছন্দের ডিজাইন করা যাবে?</summary><p>জি, WhatsApp-এ আপনার পছন্দটি জানান।</p></details></section>
+</main>
+<footer class="af" id="foot"><img class="flogo" src="img/logo-white.webp" alt="Go Gift" loading="lazy"><h3>প্রিয়জনের জন্য<br>একটা ফ্রেম হয়ে যাক?</h3><a class="wabtn" href="https://wa.me/8801400311106" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 3.1 3z"/><path d="M9 8.5c0 3.6 3 6.5 6.4 6.6l1-1.6-2.3-1.1-.9 1.1c-1.3-.5-2.200-1.400-2.800-2.7l1-.9-1-2.300z"/></svg><span>WhatsApp-এ মেসেজ দিন</span></a><p class="num">01400-311106</p><nav class="socs" aria-label="সোশ্যাল লিংক"><a href="https://facebook.com/gogiftbd" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-8h2.700l.5-3.200h-3.200V7.800c0-.9.500-1.700 1.900-1.700H18V3.300S16.7 3 15.5 3c-2.600 0-4.2 1.600-4.2 4.400v2.4H8.5V13h2.800v8"/></svg></i><span>Facebook</span></a><a href="https://instagram.com/go_gift_bd" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></i><span>Instagram</span></a><a href="https://www.tiktok.com/@go_gift_bd" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.500a4 4 0 1 1-4-4M14 3c.4 3 2.5 5 5.500 5.200"/></svg></i><span>TikTok</span></a><a href="https://www.gogiftbd.com" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></i><span>Website</span></a></nav><p class="perkline">৩–৫ দিনে ডেলিভারি <b>•</b> ক্যাশ অন ডেলিভারি</p><p class="legal">© ২০২৬ Go Gift · রাজশাহী, বাংলাদেশ</p></footer>
+<div class="toast" id="toast" role="status"></div><div class="bar" id="mbar"><div><small id="count"></small><br><b id="barTotal"></b></div><a class="btn" href="#order">অর্ডার করুন</a></div>
+<dialog id="sheet" aria-labelledby="shTitle"><div class="sh-head"><h3 id="shTitle"></h3><button class="x" id="shClose" aria-label="বন্ধ করুন">✕</button></div><div class="sh-grid" id="shGrid"></div><div class="sh-foot"><button class="btn" id="shOrder">অর্ডার করুন</button></div></dialog>
+<dialog id="view"><img id="big" src="data:," alt=""><div><button class="add" style="margin:0;padding:8px 18px" id="vclose">বন্ধ করুন</button><button class="btn" id="vadd">অর্ডারে যোগ করুন</button></div></dialog>
+<script>
+const P={"b07": {"code": "07", "name": "হার্ট কোলাজ, কালো"}, "b06": {"code": "06W", "name": "হার্ট কোলাজ, সাদা"}, "b02": {"code": "02", "name": "হার্ট ফটো কোলাজ"}, "b03": {"code": "03", "name": "ক্যালেন্ডার কোলাজ"}, "b10": {"code": "10", "name": "মেমোরি কোলাজ"}, "b20": {"code": "20", "name": "হার্ট কোলাজ ক্লাসিক"}, "bf3": {"code": "F3", "name": "ব্ল্যাক ক্যালেন্ডার"}, "l01": {"code": "01", "name": "Our Love Story"}, "l12": {"code": "12", "name": "Still Together"}, "l16": {"code": "16", "name": "ভ্যালেন্টাইন হার্ট"}, "lw": {"code": "W1", "name": "ওয়েডিং মেমোরি"}, "tn": {"code": "T-A", "name": "প্রাইভেট টিচার অ্যাওয়ার্ড"}, "t03": {"code": "T-03", "name": "টিচার অব দ্য ইয়ার"}, "t01": {"code": "T-01", "name": "ছবিসহ সম্মাননা"}, "tm": {"code": "T-M", "name": "ম্যাথ টিচার অ্যাওয়ার্ড"}, "ta": {"code": "T-S", "name": "সিম্পল সার্টিফিকেট"}, "k4": {"code": "N1", "name": "ব্লু বেবি ডিটেইলস"}, "k3": {"code": "N2", "name": "ক্লাউড থিম"}, "k1": {"code": "N3", "name": "হার্ট থিম"}, "k2": {"code": "N4", "name": "It's a Boy"}, "g04": {"code": "04", "name": "সার্চ স্টাইল ফ্রেম"}, "fr": {"code": "FR1", "name": "ফ্রেন্ডশিপ কোলাজ"}, "po": {"code": "P9", "name": "পোলারয়েড ৯ পিস"}, "m1": {"code": "M1", "name": "মিনি টেবিল ফ্রেম"}},SIZES=[["6×8 ইঞ্চি",350],["8×10 ইঞ্চি",450],["10×14 ইঞ্চি",630],["10×14 Magic Glass",650]];
+const $=i=>document.getElementById(i),$$=s=>document.querySelectorAll(s),bn=n=>n.toLocaleString('bn-BD'),cart={};
+const price=k=>k==='po'?130:SIZES[cart[k].s][1];
+function render(){
+ const K=Object.keys(cart);let n=0,t=0;K.forEach(k=>{n+=cart[k].q;t+=cart[k].q*price(k)});
+ $('cart').innerHTML=K.length?K.map(k=>`<div class="item"><img src="img/${k}.webp" alt=""><div><b>${P[k].name}</b>${k==='po'?'<div>৯ পিস · ৳১৩০</div>':`<select data-size="${k}" aria-label="সাইজ">${SIZES.map((s,i)=>`<option value="${i}" ${i==cart[k].s?'selected':''}>${s[0]} · ৳${bn(s[1])}</option>`).join('')}</select>`}</div><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="কমান">−</button><b>${bn(cart[k].q)}</b><button type="button" data-q="${k}" data-d="1" aria-label="বাড়ান">+</button></div></div>`).join(''):'<div class="empty">এখনো কোনো ডিজাইন বেছে নেননি।<br><a href="#designs">ডিজাইন বেছে নিন</a></div>';
+ $('total').textContent=$('barTotal').textContent='৳'+bn(t);$('count').textContent=n?bn(n)+'টি আইটেম':'কোনো আইটেম নেই';$('send').disabled=!n;$('done').style.display='none';
+ $$('[data-add]').forEach(b=>{const on=!!cart[b.dataset.add];b.classList.toggle('in',on);b.textContent=on?'✓ যোগ হয়েছে':'যোগ করুন'});
+ return t;
+}
+let filter='all',all=false;
+const show=()=>{let i=0;$$('.grid article').forEach(a=>a.hidden=filter==='all'?!all&&i++>=8:a.dataset.c!==filter);$('more').hidden=filter!=='all'||all};
+$('more').onclick=()=>{all=true;show()};
+const add=(k,d)=>{cart[k]=cart[k]||{q:0,s:k==='m1'?0:1};cart[k].q+=d;if(cart[k].q<1)delete cart[k];render()};
+let viewing;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.add)cart[d.add]?(delete cart[d.add],render()):add(d.add,1);
+ if(d.q)add(d.q,+d.d);
+ if(d.view){viewing=d.view;$('big').src=`img/${viewing}.webp`;$('big').alt=P[viewing].name;$('view').showModal()}
+ if(d.f){$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=d.f;show()}
+});
+$('vclose').onclick=()=>$('view').close();$('vadd').onclick=()=>{if(!cart[viewing])add(viewing,1);$('view').close()};
+document.addEventListener('change',e=>{const k=e.target.dataset.size;if(k){cart[k].s=+e.target.value;render()}});
+$('form').oninput=()=>$('done').style.display='none';
+$('form').onsubmit=e=>{e.preventDefault();const t=render(),f=new FormData(e.target);
+ const m=['নতুন অর্ডার - Go Gift',...Object.keys(cart).map(k=>`- Design ${P[k].code} (${P[k].name}), ${k==='po'?'৯ পিস':SIZES[cart[k].s][0]} x ${cart[k].q}`),'মোট দাম (ডেলিভারি ছাড়া): ৳'+t,'রং: '+f.get('color'),'লেখা: '+f.get('text'),'','নাম: '+f.get('name'),'মোবাইল: '+f.get('phone'),'ঠিকানা: '+f.get('address'),'থানা: '+f.get('thana'),'জেলা: '+f.get('district')].join('\n');
+ $('msg').value=m;$('wa').href='https://wa.me/8801400311106?text='+encodeURIComponent(m);$('done').style.display='block';$('done').scrollIntoView({block:'center'})};
+render();show();
+const rs=$('rslide'),rc=[...rs.children];let ri=0,hold=0,rseen=false;
+const rmark=i=>{ri=i;rc.forEach((c,j)=>c.classList.toggle('on',j===i));[...$('rdots').children].forEach((d,j)=>d.classList.toggle('on',j===i))};
+const rgo=i=>rs.scrollTo({left:rc[i].offsetLeft-rc[0].offsetLeft,behavior:'smooth'});
+rc.forEach((c,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','রিভিউ '+(i+1));d.onclick=()=>{hold=Date.now();rgo(i)};$('rdots').append(d)});
+rs.onscroll=()=>{const mid=rs.scrollLeft+rs.clientWidth/2,base=rs.getBoundingClientRect().left;let best=0,min=1e9;rc.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left-base+r.width/2-rs.clientWidth/2);if(d<min){min=d;best=i}});if(best!==ri)rmark(best)};
+rs.onpointerdown=()=>hold=Date.now();rmark(0);
+new IntersectionObserver(([x])=>rseen=x.isIntersecting).observe(rs);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(rseen&&Date.now()-hold>6000)rgo((ri+1)%rc.length)},3200);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const WORDS=['জন্মদিনে','অ্যানিভার্সারিতে','প্রিয় স্যারকে','সোনামণিকে','প্রিয় বন্ধুকে'];let wi=0;
+if(!reduce)setInterval(()=>{const w=$('word');w.textContent=WORDS[++wi%WORDS.length];w.classList.remove('in');w.offsetWidth;w.classList.add('in')},2200);
+$$('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;$('shTitle').textContent=document.querySelector(`[data-f="${k}"]`).textContent;
+ $('shGrid').replaceChildren(...[...$$(`.grid article[data-c="${k}"]`)].map(a=>{const c=a.cloneNode(true);c.hidden=false;c.classList.remove('ax','go');c.style.animationDelay='';return c}));render();$('sheet').showModal();$('sheet').scrollTop=0});
+$('shClose').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+$('shOrder').onclick=()=>{$('sheet').close();$('order').scrollIntoView()};
+let toastT;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add],#vadd');if(!b)return;
+ const k=b.dataset.add||viewing;if(!cart[k])return;
+ $('toast').textContent='❤ অর্ডারে যোগ হয়েছে';$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),1600);
+ if(!reduce)for(let i=0;i<7;i++){const h=document.createElement('span');h.className='heart';h.textContent='❤';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.setProperty('--bx',Math.cos(i*.9)*70+'px');h.style.setProperty('--by',Math.sin(i*.9)*70-30+'px');document.body.append(h);setTimeout(()=>h.remove(),850)}});
+const barUp=()=>$('mbar').classList.toggle('off',scrollY<420||$('foot').getBoundingClientRect().top<innerHeight-40||$('order').getBoundingClientRect().top<innerHeight*.6&&$('order').getBoundingClientRect().bottom>200);
+addEventListener('scroll',barUp,{passive:true});barUp();
+if(!reduce){
+ /* staggered blur-up reveal */
+ const io=new IntersectionObserver(L=>{let n=0;L.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;io.unobserve(el);el.style.animationDelay=Math.min(n++*90,450)+'ms';el.classList.add('go');
+  el.addEventListener('animationend',function done(ev){if(ev.target!==el)return;el.classList.remove('ax','go');el.style.animationDelay='';el.removeEventListener('animationend',done)})})},{threshold:.08});
+ $$('section h2,.rsub,.tile,.tabs,.grid article,#more,.facts div,.prices li,.steps li,.rslide,.order>*,details,#foot>*').forEach(el=>{el.classList.add('ax');io.observe(el)});
+ $$('.top>*').forEach((el,i)=>{el.classList.add('hin');el.style.animationDelay=i*110+'ms'});
+ /* scroll-linked motion */
+ const hero=document.querySelector('.top'),head=document.querySelector('header'),imgs=[...$$('.tile img')];let tick=0;
+ const move=()=>{tick=0;const p=Math.min(1,Math.max(0,scrollY/hero.offsetHeight));hero.style.transform=`scale(${1-p*.08})`;hero.style.opacity=1-p*.35;
+  head&&head.classList.toggle('slim',scrollY>60);
+  imgs.forEach(i=>{const r=i.parentElement.getBoundingClientRect(),q=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.8)));i.style.scale=.82+q*.18})};
+ addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(move)},{passive:true});move();
+}
+</script></body></html>
